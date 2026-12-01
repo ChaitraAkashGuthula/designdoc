@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Akash Design Taste — Token Architecture (3-Layer: Primitive -> Semantic)
+   Distilled from: Family, Designjoy, Attio, Notion, Ramp, Superhuman,
+   Intercom, Airtable, FamApp, Swiggy, Zomato, Modulify, Fastfolio
+   ========================================================================== */
+
+:root {
+  /* --- Motion & Easing --- */
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-instant: 100ms;
+  --dur-fast: 150ms;
+  --dur-ui: 200ms;
+  --dur-mid: 280ms;
+  --dur-slow: 480ms;
+
+  /* --- Radii --- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-shell: 32px;
+  --radius-pill: 9999px;
+
+  /* --- Multi-Layer Shadows (Attio-style ultra-subtle elevation) --- */
+  --shadow-layer-1: 0 1px 3px 0 rgba(0, 0, 0, 0.03), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-layer-2: 0 2px 4px -1px rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-layer-3: 0 4px 8px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-layer-4: 0 8px 16px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
+  --shadow-layer-5: 0 16px 32px -8px rgba(0, 0, 0, 0.10);
+
+  /* --- Semantic Status Badges (Soft pastel bg + crisp saturated fg) --- */
+  --badge-green-bg: #e0fced;
+  --badge-green-fg: #007d53;
+  --badge-blue-bg: #eff6ff;
+  --badge-blue-fg: #155dfc;
+  --badge-amber-bg: #fef3c6;
+  --badge-amber-fg: #996f25;
+  --badge-red-bg: #ffedef;
+  --badge-red-fg: #e5533d;
+  --badge-purple-bg: #f7f5ff;
+  --badge-purple-fg: #5f5de7;
+
+  /* --- Default Archetype: Warm Paper Editorial (Family / Notion / Superhuman / Intercom) --- */
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f6f4ef;
+  --bg-cream: #f4f3ec;
+  --bg-muted: #f1eee9;
+  --border-hairline: #dedbd5;
+  --border-clay: #d3cec6;
+  --border-strong: #c8c4bc;
+  --ink-primary: #121212;
+  --ink-secondary: #474645;
+  --ink-muted: #848281;
+  --accent-primary: #0086fc;
+  --accent-hover: #0090ff;
+  --accent-orange: #ff5600;
+  --accent-cobalt: #0007cb;
+  --accent-ink: #ffffff;
+}
+
+/* Archetype 2: Crisp High-Contrast SaaS (Attio / Airtable / Fastfolio) */
+[data-theme="crisp-saas"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f6f7f9;
+  --bg-muted: #eeeff1;
+  --border-hairline: #e6e7ea;
+  --border-strong: #cdced2;
+  --ink-primary: #101112;
+  --ink-secondary: #333840;
+  --ink-muted: #5c5e63;
+  --accent-primary: #266df0;
+  --accent-hover: #1447e6;
+  --accent-ink: #ffffff;
+}
+
+/* Archetype 3: Obsidian & Volt (Ramp / Dark SaaS) */
+[data-theme="obsidian"] {
+  --bg-canvas: #101112;
+  --bg-surface: #1a1919;
+  --bg-subtle: #201f1e;
+  --bg-muted: #2a2827;
+  --border-hairline: #2e3238;
+  --border-strong: #474543;
+  --ink-primary: #fcfbfa;
+  --ink-secondary: #d2cecb;
+  --ink-muted: #a39d99;
+  --accent-primary: #e4f222;
+  --accent-hover: #d4e312;
+  --accent-ink: #1a1919;
+}
+
+/* Archetype 4: Bold Consumer & Kinetic (Designjoy / Modulify / Zomato) */
+[data-theme="kinetic-consumer"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f5f4;
+  --bg-muted: #ecebe9;
+  --border-hairline: #e4e4e4;
+  --border-strong: #d2d2d2;
+  --ink-primary: #1c1c1c;
+  --ink-secondary: #374151;
+  --ink-muted: #6c6f74;
+  --accent-primary: #ff5a00;
+  --accent-hover: #ea552b;
+  --accent-ink: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
