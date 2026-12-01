@@ -16,7 +16,7 @@
 
 ```mermaid
 flowchart LR
-    A["Domain & Product Context"] --> B["SKILL.md<br/>Hallmark Craft + Ponytail Simplicity"]
+    A["Domain & Product Context"] --> B["SKILL.md<br/>Anti-Slop Craft + Surgical Simplicity"]
     B --> C["references/tokens.css<br/>1 Neutral Ramp + 1 Brand Accent"]
     B --> D["references/components.md<br/>Clean Primitives & States"]
     C --> E["Zero-Bug Production UI"]
