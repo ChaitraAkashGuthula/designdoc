@@ -1,101 +1,71 @@
 ---
 name: akash-design-taste
 description: >-
-  Akash's personal visual design taste system distilled from 13 reference sites
-  (Family, Designjoy, Attio, Notion, Ramp, Superhuman, Intercom, Airtable,
-  FamApp, Swiggy, Zomato, Modulify, Fastfolio). Mandatory on every UI, web,
-  landing page, dashboard, or app design task to enforce consistent colors,
-  shades, font pairings, cards, buttons, tabs, carousels, placements, and motion.
+  Senior UI/UX Designer & Design Engineer skill combining Hallmark anti-slop
+  craft, Ponytail surgical simplicity, and domain-adaptive color, typography,
+  layout, and motion discipline. Mandatory on every UI, web, dashboard, landing
+  page, or app build to ship clean, intentional, zero-bug interfaces.
 ---
 
-# Akash Design Taste System
+# Senior UI/UX Design & Engineering System
 
-Use this skill on **every** frontend, web, dashboard, landing page, or UI task. Never invent random palettes, generic AI gradients, or uncoordinated fonts—pick one of the calibrated **Theme Archetypes** below and pair it with the exact tokens, typography, component specs, and motion curves in `references/tokens.css` and `references/components.md`.
-
----
-
-## 1. Pick One Theme Archetype Per Project
-
-Choose the archetype that best fits the product domain, then load its CSS tokens from `references/tokens.css`:
-
-1. **Warm Paper Editorial** *(Family, Notion, Superhuman, Intercom)* — Default for productivity, AI tools, portfolios, SaaS, docs.
-   - Canvas `#FCFAF7` / `#F9F9F8` | Surface `#F7F5F2` / `#F2F0EB` | Hairline `#DEDBD5` | Ink `#141413` | Muted `#73716D`
-   - Accent: Electric Blue `#1A88F8` or Mulberry `#421D24` + `#714CB6` or Kinetic Orange `#FF5600`
-2. **Crisp High-Contrast SaaS** *(Attio, Airtable, Fastfolio)* — Default for B2B SaaS, CRMs, developer tools, analytics.
-   - Canvas `#FFFFFF` | Surface `#F6F7F9` / `#EEEFF1` | Hairline `#E6E7EA` | Ink `#101112` | Muted `#5C5E63`
-   - Accent: Attio Blue `#266DF0` or Airtable Cobalt `#0768F8` + Mint `#007D53`
-3. **Obsidian & Volt** *(Ramp, Attio Dark, Superhuman Dark)* — Default for fintech, dark-mode dashboards, dev/infra products.
-   - Canvas `#101112` / `#1A1919` | Surface `#1F1E1D` / `#242629` | Hairline `#2E3238` / `#32302F` | Ink `#FCFBFA` | Muted `#A39D99`
-   - Accent: Acid Volt `#E4F222` (with `#1A1919` text) or Electric Blue `#266DF0` or Blaze `#FF7A36`
-4. **Bold Consumer & Kinetic** *(Designjoy, Modulify, Zomato, Swiggy, FamApp)* — Default for consumer apps, marketplaces, creative studios, launches.
-   - Canvas `#FFFFFF` / `#FFFDF9` | Surface `#F5F5F4` (`stone-100`) / `#FFF9E5` | Hairline `#E4E4E4` | Ink `#1C1C1C` | Muted `#6C6F74`
-   - Accent: Flame Orange `#FF5A00` / `#FC4B01` or Crimson `#EF4F5F` or Indigo `#362BFF`
+Operate as a **Senior UI/UX Designer & Design Engineer**: one cohesive visual idea per screen, zero unrequested UI chrome, zero rainbow color clutter, and zero layout or microcopy bugs.
 
 ---
 
-## 2. Typography & Font Pairings
+## 1. Ponytail + Hallmark Core Discipline
 
-Never use heavy `800`/`900` bloated headings or generic unstyled system defaults. Load via Google Fonts or `next/font`:
-
-- **Pairing A — Editorial SaaS (Default)**:
-  - Display & UI: `'Inter'` or `'Geist'` (`500`–`600`, tight tracking `-0.03em` on headings)
-  - Editorial Serif Accent (pull-quotes, split-tone hero emphasis): `'Instrument Serif'` or `'Lora'` (`400`, regular or italic)
-  - Mono (badges, kbd, metrics, code): `'JetBrains Mono'` or `'Geist Mono'`
-- **Pairing B — Crisp Fintech / Product**:
-  - Display & UI: `'Plus Jakarta Sans'` or `'IBM Plex Sans'` or `'DM Sans'` (`500`–`600`)
-  - Mono: `'JetBrains Mono'`
-- **Pairing C — Warm Consumer / High-Energy**:
-  - Display: `'Lexend'` or `'Space Grotesk'` (`500`–`600`)
-  - Body: `'Inter'` or `'DM Sans'` (`400`–`500`)
-
-**Scale Discipline**:
-- Hero `h1`: `clamp(2.5rem, 5vw, 4rem)`, `line-height: 1.06`, `letter-spacing: -0.03em`, `font-weight: 500` or `600`
-- Section `h2`: `clamp(1.75rem, 3.2vw, 2.5rem)`, `line-height: 1.15`, `letter-spacing: -0.025em`
-- Body: `15px–16px` (`0.9375rem–1rem`), `line-height: 1.55`
-- Eyebrows / Micro-labels: `12px–13px`, `font-weight: 500` — **no** wide-tracked all-caps AI slop.
+1. **No unrequested UI chrome (YAGNI)**: Never add theme/palette switchers (`Warm Paper / Crisp / Obsidian` dropdowns), fake metrics, decorative status dots, or extra toolbars unless explicitly requested.
+2. **Every color & font lives in `:root` tokens**: No hardcoded hex values or `font-family` strings inside components.
+3. **Strict layout safety**:
+   - `html, body { overflow-x: clip; }` (never `hidden`, never `100vw`).
+   - Image/chart-bearing grid tracks use `minmax(0, 1fr)`; display headings use `overflow-wrap: break-word; min-width: 0`.
+   - Container capped (`max-width: 1240px`) and centered with generous gutters.
+4. **Motion & accessibility**:
+   - Never `transition: all`. Animate `transform` and `opacity` only (`150ms–200ms cubic-bezier(0.2, 0, 0, 1)` for UI; `260ms–480ms cubic-bezier(0.16, 1, 0.3, 1)` for drawers/reveals).
+   - Every interactive element has an instant `:focus-visible` ring (`2px solid var(--accent-primary)`).
+   - Always include `@media (prefers-reduced-motion: reduce)` fallbacks.
+5. **Hard bans**:
+   - Never use purple-to-blue gradients, cards nested inside cards, emojis as UI icons, or hand-drawn browser frames.
+   - Never use tracked all-caps eyebrows, middle-dot-joined meta strings, or one italic word inside a roman heading.
+   - Never ship microcopy/pluralization bugs (e.g., always `1 order` / `2 orders`, never `1 orders`).
 
 ---
 
-## 3. Component & Placement Rules
+## 2. Domain-Adaptive Color Architecture (No Fixed Color Trap)
 
-See `references/components.md` for exact CSS/Tailwind specs. Key rules:
+**Never force one fixed palette onto every project, and never mix multiple competing accent colors on one screen.** Instead, derive a **60-30-10 single-accent palette** tailored to the product domain:
 
-- **Buttons**:
-  - Consumer/Brand: Full pill (`999px`) | SaaS/Productivity: Crisp `8px` (`0.5rem`) or `10px` radius.
-  - Primary: Solid ink (`#141413` / `#101112`) or primary accent with `1px` subtle border, `0 1px 2px rgba(0,0,0,0.06)` shadow, `translateY(-1px)` hover. Never neon box-shadow glows.
-  - Secondary: `1px solid var(--border)` hairline, transparent or `#FFFFFF` bg, subtle surface tint on hover.
-- **Cards & Bento**:
-  - Radius `16px–20px` (outer shells/footers `24px–32px`), `24px` (`1.5rem`) padding, `1px solid var(--border)` + Attio-style ultra-subtle multi-layer shadow (`--shadow-layer-1`..`4`).
-  - Hover: `-translate-y-1` to `-translate-y-2.5` with `var(--ease-spring)` or clean surface/ink shift.
-  - **Never nest cards inside cards** (except inside an explicit interactive UI preview frame).
-- **Tabs & Segmented Controls**:
-  - Pill-track (`bg: var(--surface-subtle)`, `padding: 4px`, `radius: 10px` or `999px`) with `#FFFFFF` active pill + `--shadow-layer-2`, OR crisp `2px` underline tabs.
-- **Carousels**:
-  - Horizontal `snap-x snap-mandatory` track with `clamp(240px, 24vw, 320px)` card basis (`78vw` on mobile so the next card peeks), circular `36px` prev/next controls, and soft horizontal edge masks.
-- **Layout & Assets**:
-  - Container `max-width: 1240px`, `px-5 md:px-[50px]`, generous vertical rhythm (`py-16 md:py-28`).
-  - Hero: Focused 6–10 word headline, 1–2 line subcopy, primary + secondary CTA, anchored immediately by a real interactive UI mockup or bento showcase (never generic stock photos or floating purple blobs).
-  - Icons: `1.5px` stroke (Phosphor/Lucide), `20px–26px`, paired with semantic tint pills (`--badge-*-bg` / `--badge-*-fg`).
+1. **Neutral Surface Ramp (90% of the UI)**:
+   - Choose *one* cohesive surface temperature that fits the product:
+     - **Warm Editorial** (consumer, food, hospitality, docs): warm paper canvas (`#FAF9F6` / `#F6F4EF`), crisp `#FFFFFF` cards, warm hairline borders (`#DEDBD5`), deep charcoal ink (`#121212`).
+     - **Crisp Neutral** (B2B SaaS, analytics, dev tools): pure `#FFFFFF` canvas, cool `#F6F7F9` subtle surfaces, `#E6E7EA` hairlines, `#101112` ink.
+     - **Deep Obsidian** (only when dark mode is requested or fits pro/fintech tools): `#101112` canvas, `#1A1919` elevated surfaces, `#2E3238` hairlines, `#FCFBFA` ink.
+2. **One Primary Accent (≤10% of the UI)**:
+   - Pick **exactly one** brand accent suited to the domain (e.g., burnt orange `#FF5600` for food/ops, cobalt `#266DF0` for SaaS, emerald `#007D53` for finance/health) for primary actions, active focus, and key data bars.
+   - Primary buttons default to crisp ink (`#141413` on light, `#FCFBFA` on dark) or the single brand accent—never neon glows.
+3. **Restrained Semantic Statuses**:
+   - Use muted status tints (`--badge-green-*`, `--badge-amber-*`, `--badge-red-*`) *only* where real state exists (e.g., order status, form validation). Keep dashboards calm—do not sprinkle 4 different pastel colors on every row when plain typography works better.
 
 ---
 
-## 4. Motion & Interaction
+## 3. Typography & Hierarchy
 
-- **Micro-interactions (hover, tabs, buttons)**: `180ms–220ms cubic-bezier(0.2, 0, 0, 1)`
-- **Reveals (cards, modals, drawers)**: `400ms–500ms cubic-bezier(0.16, 1, 0.3, 1)`
-- **Playful snap (carousel, consumer cards)**: `450ms–500ms cubic-bezier(0.22, 1, 0.36, 1)`
-- **Strict rules**: Animate `transform` and `opacity` only (never `transition: all`). Always include `@media (prefers-reduced-motion: reduce)` fallbacks.
+- **Clean Neo-Grotesque Sans** (`Inter`, `Plus Jakarta Sans`, `DM Sans`, or `Geist`):
+  - Hero `h1`: `clamp(2.25rem, 4.5vw, 3.75rem)`, `font-weight: 500`–`600`, `line-height: 1.08`, `letter-spacing: -0.03em`.
+  - Section `h2`: `clamp(1.5rem, 2.8vw, 2.25rem)`, `font-weight: 500`–`600`, `letter-spacing: -0.025em`.
+  - Body: `15px`–`16px`, `line-height: 1.55`.
+  - Labels & Nav: Sentence case, same sans face, `13px`–`14px`, `font-weight: 500` (no wide tracking).
+- **Mono for Tabular Data**: `JetBrains Mono` / `Geist Mono` with `font-variant-numeric: tabular-nums` on prices, counts, KPIs, and timestamps.
 
 ---
 
-## 5. Responsive Breakpoints, Interactive States & Anti-Slop Checklist
+## 4. Layout, Components & Verification
 
-- **Breakpoints**: `480px` (compact mobile), `768px` (tablet), `1024px` (small desktop), `1280px` (standard desktop), `1440px` (wide).
-- **Mandatory States**: Every interactive view must handle `default`, `hover`, `focus-visible` (`2px solid var(--accent-primary)`), `empty` (clear reset CTA), `error` (inline actionable message), and `loading` (classic 12-blade radial fade spinner, never generic border spinners).
-- **Hard Bans**:
-  - No `transition: all`
-  - No nested cards inside cards (except inside an explicit product UI preview frame)
-  - No generic purple-to-blue AI gradients or glowing neon button shadows
-  - No wide-tracked all-caps eyebrows
-  - No horizontal overflow (`html, body { overflow-x: clip; }`)
+See `references/tokens.css` for the base token template and `references/components.md` for copy-pasteable recipes:
 
+- **Hero & Above-the-Fold**: Headline, 1 crisp sentence, and primary CTA visible at `1280×800` without scrolling.
+- **Navigation**: Sticky `64px` bar, `1px solid var(--border-hairline)`, max 4–5 items, clean right CTA. Never render native OS `<select>` dropdowns in the main navbar for things like theme switching.
+- **Cards**: `16px`–`20px` radius, `20px`–`24px` padding, `1px solid var(--border-hairline)`, ultra-subtle multi-layer shadow (`--shadow-layer-1`..`3`).
+- **Interactive States**: Every view must handle `default`, `hover`, `focus-visible`, `empty` (actionable reset), `error` (inline message), and `loading` (classic 12-blade radial fade spinner, never generic rotating borders).
+- **Pre-Delivery Audit**: Verify `tsc`/build passes, zero horizontal overflow at `390px` & `1280px`, zero console errors, proper singular/plural copy, and clean visual hierarchy.
